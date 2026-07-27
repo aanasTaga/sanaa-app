@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SANAA — Bienvenue</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-1:#FBFAF8;
+    --bg-2:#F2F0EB;
+    --ink:#15181D;
+    --ink-dim:#767F8A;
+    --line:#E3E0D9;
+    --card:#FFFFFF;
+    --ember:#FF7A3D;
+    --coral:#FF3D68;
+    --violet:#7B4DFF;
+    --gold:#FFB23D;
+    --lime:#B4D335;
+    --lime-dark:#9BBE1F;
+    --wa-green:#1F8A5F;
+    --focus:rgba(180,211,53,0.22);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{height:100%;}
+  body{
+    font-family:'General Sans', -apple-system, sans-serif;
+    background:linear-gradient(160deg, var(--bg-1), var(--bg-2));
+    color:var(--ink);
+    display:flex; align-items:center; justify-content:center;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+ 
+  .stage{
+    width:100%; max-width:460px; padding:24px;
+  }
+ 
+  .phone{
+    position:relative;
+    background:var(--card);
+    border-radius:36px;
+    box-shadow:0 30px 80px rgba(20,20,20,0.12), 0 0 0 1px rgba(0,0,0,0.04) inset;
+    padding:38px 26px 26px;
+    overflow:hidden;
+    min-height:760px;
+    display:flex; flex-direction:column;
+  }
+ 
+  /* soft glow accents, subtle "wow" without breaking clean layout */
+  .glow-a{position:absolute; top:-90px; left:-70px; width:220px; height:220px; border-radius:50%;
+    background:radial-gradient(circle, rgba(180,211,53,0.18), transparent 70%); filter:blur(4px); pointer-events:none;}
+  .glow-b{position:absolute; bottom:-100px; right:-80px; width:240px; height:240px; border-radius:50%;
+    background:radial-gradient(circle, rgba(123,77,255,0.12), transparent 70%); filter:blur(4px); pointer-events:none;}
+ 
+  .brand{display:flex; align-items:center; gap:8px; position:relative; z-index:2;}
+  .brand svg{width:24px; height:24px;}
+  .brand-name{
+    font-family:'Clash Display', sans-serif; font-weight:700; font-size:16px; letter-spacing:0.14em;
+    background:linear-gradient(90deg, var(--ember), var(--violet));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+ 
+  h1{
+    font-family:'Clash Display', sans-serif;
+    font-weight:700; font-size:24px; margin-top:26px;
+    position:relative; z-index:2;
+    color:#000000;
+  }
+
+  .bienvenue-black{
+    font-family:'Clash Display', sans-serif;
+    font-weight:700; font-size:22px;
+    color:#000000;
+    text-transform:uppercase;
+    letter-spacing:0.03em;
+    margin-top:22px;
+    text-align:center;
+    width:100%;
+    position:relative; z-index:2;
+  }
+
+  .sub{
+    font-size:15.5px; color:var(--ink-dim); margin-top:14px; line-height:1.4;
+    position:relative; z-index:2;
+  }
+ 
+  .row-labels{display:flex; gap:12px; margin-top:30px; font-size:12.5px; font-weight:600; color:var(--ink); position:relative; z-index:2;}
+  .row-labels .lbl-prefix{width:112px;}
+ 
+  .row-inputs{display:flex; gap:12px; margin-top:8px; position:relative; z-index:2;}
+ 
+  .prefix{
+    width:112px; display:flex; align-items:center; gap:6px;
+    border:1.5px solid var(--line); border-radius:14px; padding:0 12px; height:54px;
+    cursor:pointer; background:#fff; transition:border-color .2s, box-shadow .2s;
+    position:relative;
+  }
+  .prefix:hover{border-color:var(--violet);}
+  .prefix .flag{font-size:15px; line-height:1; display:flex; align-items:center; font-weight:600; color:var(--ink-dim);}
+  .prefix .code{font-size:15px; font-weight:500; line-height:1; display:flex; align-items:center; color:var(--ink);}
+  .prefix .chev{margin-left:auto; width:8px; height:8px; border-right:1.6px solid var(--ink-dim); border-bottom:1.6px solid var(--ink-dim); transform:rotate(45deg);}
+ 
+  .phone-input{
+    flex:1; border:1.5px solid var(--line); border-radius:14px; height:54px;
+    display:flex; align-items:center; padding:0 14px; background:#fff;
+  }
+  .phone-input input{
+    border:none; outline:none; width:100%; font-size:15px; font-family:inherit; background:transparent; color:var(--ink);
+  }
+  .phone-input input::placeholder{color:var(--ink-dim);}
+  .phone-input:focus-within, .prefix.active{border-color:var(--violet); box-shadow:0 0 0 4px var(--focus);}
+ 
+  .btn-row{display:flex; gap:12px; margin-top:22px; position:relative; z-index:2;}
+  .btn{
+    flex:1; height:44px; border-radius:22px; border:1.5px solid var(--line);
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    font-weight:600; font-size:14px; cursor:pointer; background:#fff; color:var(--ink);
+    transition:transform .15s ease, box-shadow .15s ease, filter .15s ease;
+  }
+  .btn:hover{transform:translateY(-1px);}
+  .btn-sms:hover{border-color:var(--violet);}
+  .btn-modern{
+    position:relative; overflow:hidden;
+    width:100%; padding:14px 24px; border:none; border-radius:16px; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    color:#FFFFFF; font-family:'General Sans', -apple-system, sans-serif; font-weight:700; font-size:16px; letter-spacing:0.01em;
+    background:linear-gradient(120deg, #23545B, #3E8E7E, #16323A, #2E7D6B, #23545B);
+    background-size:300% 300%;
+    animation:auroraShift 10s ease-in-out infinite;
+  }
+  .btn-modern svg{width:16px; height:16px; flex-shrink:0;}
+  @keyframes auroraShift{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+  }
+ 
+  .divider{
+    display:flex; align-items:center; gap:12px; margin:28px 0 18px;
+    color:var(--ink-dim); font-size:13px; position:relative; z-index:2;
+  }
+  .divider::before, .divider::after{content:""; flex:1; height:1px; background:var(--line);}
+ 
+  .btn-google{
+    position:relative; z-index:2;
+    height:44px; border-radius:22px; border:1.5px solid var(--line);
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    font-weight:600; font-size:14px; cursor:pointer; background:#fff; color:var(--ink);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-google:hover{transform:translateY(-1px); box-shadow:0 10px 22px rgba(0,0,0,0.08); border-color:#ddd;}
+  .btn-google svg{width:16px; height:16px;}
+ 
+  .other-methods{
+    text-align:center; margin-top:22px; position:relative; z-index:2;
+  }
+  .other-methods button{
+    background:none; border:none; cursor:pointer; font-weight:700; font-size:14.5px;
+    display:inline-flex; align-items:center; gap:6px;
+    background:linear-gradient(90deg, var(--violet), var(--coral));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .other-methods svg{width:12px; height:12px; stroke:var(--violet); transition:transform .25s ease;}
+  .other-methods.open svg{transform:rotate(180deg);}
+ 
+  .more-panel{
+    max-height:0; overflow:hidden; transition:max-height .4s ease, margin .4s ease;
+    position:relative; z-index:2;
+  }
+  .more-panel.open{max-height:220px; margin-top:16px;}
+  .more-panel .field{
+    border:1.5px solid var(--line); border-radius:14px; height:54px;
+    display:flex; align-items:center; padding:0 14px; margin-bottom:12px; background:#fff;
+  }
+  .more-panel .field input{border:none; outline:none; width:100%; font-size:15px; font-family:inherit; background:transparent; color:var(--ink);}
+  .more-panel .field:focus-within{border-color:var(--violet); box-shadow:0 0 0 4px var(--focus);}
+  .btn-email{
+    width:100%; height:42px; border:none; border-radius:10px; cursor:pointer;
+    font-weight:600; font-size:13.5px; color:#fff;
+    background:linear-gradient(100deg, var(--gold), var(--ember) 55%, var(--coral));
+    box-shadow:0 10px 24px rgba(255,90,60,0.28);
+  }
+ 
+  .spacer{flex:1;}
+ 
+  .cards-carousel{
+    width:100%; overflow:hidden; position:relative; z-index:2;
+    margin-top:18px;
+    -webkit-mask-image:linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    mask-image:linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  }
+  .cards-track{
+    display:flex; align-items:center; gap:22px; width:max-content;
+    animation:cardsScroll 16s linear infinite;
+  }
+  @keyframes cardsScroll{
+    0%{transform:translateX(0);}
+    100%{transform:translateX(-50%);}
+  }
+  .job-logo{
+    flex-shrink:0; display:flex; align-items:center; gap:7px;
+    padding:8px 14px; border:1.3px solid var(--line); border-radius:20px;
+    font-size:13px; font-weight:600; color:var(--ink-dim);
+    background:var(--card);
+  }
+  .job-logo .job-ico{font-size:15px; line-height:1;}
+ 
+  .legal{
+    font-size:12px; color:var(--ink-dim); text-align:center; line-height:1.55;
+    margin-top:20px; position:relative; z-index:2;
+  }
+  .legal a{color:var(--ink); font-weight:600; text-decoration:underline; text-decoration-color:var(--line);}
+ 
+  @media (max-width:480px){
+    .stage{padding:0;}
+    .phone{border-radius:0; min-height:100vh;}
+  }
+</style>
+</head>
+<body>
+ 
+<div class="stage">
+  <div class="phone">
+    <div class="glow-a"></div>
+    <div class="glow-b"></div>
+ 
+    <div class="brand">
+      <svg viewBox="0 0 40 40" fill="none"><path d="M28 4c-4 0-7 3-7 7 0 1.3.3 2.5.9 3.6L6 29.5c-1.3 1.3-1.3 3.4 0 4.7l.1.1c1.3 1.3 3.4 1.3 4.7 0L26.7 18.4c1.1.6 2.3.9 3.6.9 4 0 7-3 7-7s-3-8-9.3-8z" stroke="url(#g1)" stroke-width="2.4"/><defs><linearGradient id="g1" x1="0" y1="0" x2="40" y2="40"><stop stop-color="#FF7A3D"/><stop offset="1" stop-color="#7B4DFF"/></linearGradient></defs></svg>
+      <span class="brand-name">SANAA</span>
+    </div>
+ 
+    <h1>Bienvenue</h1>
+ 
+    <div class="cards-carousel">
+      <div class="cards-track">
+        <div class="job-logo"><span class="job-ico">🔧</span>Plombier</div>
+        <div class="job-logo"><span class="job-ico">⚡</span>Électricien</div>
+        <div class="job-logo"><span class="job-ico">🎨</span>Peintre</div>
+        <div class="job-logo"><span class="job-ico">🪚</span>Menuisier</div>
+        <div class="job-logo"><span class="job-ico">🧱</span>Maçon</div>
+        <div class="job-logo"><span class="job-ico">🌳</span>Jardinier</div>
+        <div class="job-logo"><span class="job-ico">🔧</span>Plombier</div>
+        <div class="job-logo"><span class="job-ico">⚡</span>Électricien</div>
+        <div class="job-logo"><span class="job-ico">🎨</span>Peintre</div>
+        <div class="job-logo"><span class="job-ico">🪚</span>Menuisier</div>
+        <div class="job-logo"><span class="job-ico">🧱</span>Maçon</div>
+        <div class="job-logo"><span class="job-ico">🌳</span>Jardinier</div>
+      </div>
+    </div>
+
+    <div class="bienvenue-black">BIENVENUE</div>
+ 
+    <div class="sub">Commençons par votre numéro de téléphone</div>
+ 
+    <div class="row-labels">
+      <div class="lbl-prefix">Préfixe</div>
+      <div>Numéro de téléphone</div>
+    </div>
+ 
+    <div class="row-inputs">
+      <div class="prefix" id="prefixBtn">
+        <span class="flag">MA</span>
+        <span class="code">+212</span>
+      </div>
+      <div class="phone-input">
+        <input type="tel" inputmode="numeric" placeholder="6XX XXX XXX" />
+      </div>
+    </div>
+ 
+    <div class="btn-row">
+      <button class="btn-modern" id="waBtn">
+        <span>Recevoir le code par SMS</span>
+      </button>
+    </div>
+ 
+    <div class="divider">ou avec</div>
+ 
+    <div class="btn-google" id="googleBtn">
+      <svg viewBox="0 0 48 48"><path fill="#4285F4" d="M43.6 20.5H42V20H24v8h11.3c-1.6 4.9-6 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.1 8 3l6-6C34.5 6 29.5 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.2-.1-2.4-.4-3.5z"/></svg>
+      Google
+    </div>
+ 
+    <div class="other-methods" id="otherMethods">
+      <button id="otherBtn">Autres méthodes
+        <svg viewBox="0 0 12 8" fill="none"><path d="M1 1l5 5 5-5" stroke-width="1.6"/></svg>
+      </button>
+    </div>
+ 
+    <div class="more-panel" id="morePanel">
+      <div class="field"><input type="email" placeholder="Adresse e-mail" /></div>
+      <div class="field"><input type="password" placeholder="Mot de passe" /></div>
+      <button class="btn-email">Continuer avec l'e-mail</button>
+    </div>
+ 
+    <div class="spacer"></div>
+ 
+    <div class="legal">
+      En continuant, vous acceptez automatiquement nos <a href="#">Conditions d'utilisation</a>, notre <a href="#">Politique de confidentialité</a> et notre <a href="#">Politique en matière de cookies</a>.
+    </div>
+  </div>
+</div>
+ 
+<script>
+  const otherBtn = document.getElementById('otherBtn');
+  const otherWrap = document.getElementById('otherMethods');
+  const morePanel = document.getElementById('morePanel');
+  otherBtn.addEventListener('click', ()=>{
+    const isOpen = morePanel.classList.toggle('open');
+    otherWrap.classList.toggle('open', isOpen);
+    otherBtn.firstChild.textContent = isOpen ? "Masquer " : "Autres méthodes ";
+  });
+ 
+  document.querySelectorAll('.btn, .btn-google').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      b.style.transform = 'scale(0.97)';
+      setTimeout(()=> b.style.transform = '', 130);
+    });
+  });
+</script>
+ 
+</body>
+</html>
